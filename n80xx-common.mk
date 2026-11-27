@@ -48,7 +48,8 @@ PRODUCT_PACKAGES += \
 	libkeyutils
 
 PRODUCT_COPY_FILES += \
-	$(LOCAL_PATH)/configs/sec_keyboard_kill.sh:$(TARGET_COPY_OUT_VENDOR)/bin/sec_keyboard_kill.sh
+    $(LOCAL_PATH)/configs/sec_keyboard_kill.sh:$(TARGET_COPY_OUT_VENDOR)/bin/sec_keyboard_kill.sh \
+    $(LOCAL_PATH)/rootdir/init.n80xx-keyboard.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.n80xx-keyboard.rc
 
 # Proprietary blobs dependency on libstlport
 PRODUCT_PACKAGES +=  libstlport

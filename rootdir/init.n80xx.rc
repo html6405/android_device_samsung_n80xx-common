@@ -12,10 +12,3 @@ on property:debug.tracing.screen_state=1
 
 on property:debug.tracing.screen_state=2
     start vendor.sec_keyboard
-
-service vendor.keyboard_kill /vendor/bin/sec_keyboard_kill.sh
-    class main
-    group system
-    oneshot
-    disabled
-    seclabel u:r:sec_keyboard:s0
