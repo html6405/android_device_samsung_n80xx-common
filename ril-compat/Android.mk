@@ -15,13 +15,16 @@ LOCAL_STRIP_MODULE := false
 LOCAL_SHARED_LIBRARIES := smdk4412_libcutils_compat
 
 _n80xx_ril_input := vendor/samsung/n8020/proprietary/lib/libsec-ril.so
+_n80xx_ril_apn_fixup := $(LOCAL_PATH)/n8020_apn_fixup.py
 _n80xx_ril_patchelf := prebuilts/extract-tools/linux-x86/bin/patchelf-0_17_2
 _n80xx_ril_output := $(call intermediates-dir-for,SHARED_LIBRARIES,$(LOCAL_MODULE))/fixed/libsec-ril.so
 $(_n80xx_ril_output): PRIVATE_PATCHELF := $(_n80xx_ril_patchelf)
-$(_n80xx_ril_output): $(_n80xx_ril_input) $(_n80xx_ril_patchelf)
+$(_n80xx_ril_output): PRIVATE_APN_FIXUP := $(_n80xx_ril_apn_fixup)
+$(_n80xx_ril_output): $(_n80xx_ril_input) $(_n80xx_ril_patchelf) $(_n80xx_ril_apn_fixup)
 	@mkdir -p $(dir $@)
 	cp $< $@
 	$(PRIVATE_PATCHELF) --replace-needed libcutils-v29.so smdk4412_libcutils_compat.so $@
+	python3 "$(PRIVATE_APN_FIXUP)" "$@"
 
 LOCAL_PREBUILT_MODULE_FILE := $(_n80xx_ril_output)
 include $(BUILD_PREBUILT)
