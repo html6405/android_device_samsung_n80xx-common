@@ -48,8 +48,14 @@ PRODUCT_PACKAGES += \
 	sec_keyboard \
 	libkeyutils
 
+ifeq ($(TARGET_PRODUCT),lineage_n8020)
 PRODUCT_COPY_FILES += \
-	$(LOCAL_PATH)/configs/sec_keyboard_kill.sh:$(TARGET_COPY_OUT_VENDOR)/bin/sec_keyboard_kill.sh
+    $(LOCAL_PATH)/configs/sec_keyboard_kill.sh:$(TARGET_COPY_OUT_SYSTEM_EXT)/bin/sec_keyboard_kill.sh
+else
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/sec_keyboard_kill.sh:$(TARGET_COPY_OUT_VENDOR)/bin/sec_keyboard_kill.sh \
+    $(LOCAL_PATH)/rootdir/init.n80xx-keyboard.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.n80xx-keyboard.rc
+endif
 
 # Proprietary blobs dependency on libstlport
 PRODUCT_PACKAGES +=  libstlport
