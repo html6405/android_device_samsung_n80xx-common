@@ -21,8 +21,8 @@ Both N8000 and the shared N8010/N8013 ROM require a prepared **2 GiB SYSTEM** pa
 | N8000 | 2 GiB | 152 MiB |
 | N8010 / N8013 | 2 GiB | 739241984 bytes (about 705 MiB) |
 
-Use the separate [N80xx repartitioning project](https://github.com/html6405/n80xx-repartition/releases)
-and read its [model-specific support and installation instructions](https://github.com/html6405/n80xx-repartition#device-support).
+Use the separate [Exynos4 repartitioning project](https://github.com/html6405/exynos4-repartition/releases)
+and read its [model-specific support and installation instructions](https://github.com/html6405/exynos4-repartition#device-support).
 The N8010 profile is currently experimental. Only use a matching checked layout;
 never copy another model's boundaries. A device already at the required layout
 must not be repartitioned again. The repartitioner creates a fresh System and
@@ -58,3 +58,7 @@ HTML6405 LineageOS 23.2 Vanilla builds. Its release notes list supported
 Recovery identities and the GT-N8010 installation and OTA test coverage.
 
 **Recommended for daily use on GT-N8000: [microG with Companion](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-rc1).** The tester reported a substantially quicker return to the lock screen after switching to Companion. App launch timings varied with uptime, account state and background load. The [microG with the original Play Store](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-phonesky-r7) preview installed and launched a test app under Enforcing on GT-N8000 with the r7 system configuration. Full r7 ZIP, Store self-update and Vanilla OTA validation are pending. The lighter Companion variant is also the recommendation for GT-N8010 / GT-N8013.
+
+**Fresh installation with legacy TWRP.** For the supported N8000 and N8010 targets, boot the Vanilla ROM fully once after a clean flash or factory reset. Then return to TWRP to install one Exynos4 Google-services add-on. On legacy TWRP builds that omit the crypto property, Phonesky r7 checks the package state created by Android before writing anything. The same-session ROM and add-on workflow remains pending for these installers.
+
+**Minimal-GApps is still in testing.** The N8000 preserved the test add-on across two reinstalls of the same Vanilla build. Further installation and performance tests are pending. N8010/N8013 Minimal-GApps coverage is still open.
