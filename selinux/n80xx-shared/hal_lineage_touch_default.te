@@ -1,0 +1,2 @@
+type sysfs_n80xx_epen, fs_type, sysfs_type;
+allow hal_lineage_touch_default sysfs_n80xx_epen:file rw_file_perms;

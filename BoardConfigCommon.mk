@@ -17,6 +17,8 @@ include device/samsung/smdk4412-common/BoardCommonConfig.mk
 
 DEVICE_PATH := device/samsung/n80xx-common
 
+BOARD_VENDOR_SEPOLICY_DIRS += device/samsung/n80xx-common/selinux/n80xx-shared
+
 # Complete system/vendor block images need no legacy OTA filesystem migration.
 TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_PATH)/releasetools
 
