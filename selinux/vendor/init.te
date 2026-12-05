@@ -100,7 +100,6 @@ allow init service_manager_vndservice:service_manager add;
 allow init sgdisk_exec:file getattr;
 allow init simpleperf_app_runner_exec:file getattr;
 allow init tcpdump_exec:file getattr;
-allow init tweaks_exec:file { execute execute_no_trans getattr open read };
 allow init vendor_file:file execute;
 allow init video_device:chr_file { ioctl open read write };
 allow init vndbinder_device:chr_file { ioctl open read write };

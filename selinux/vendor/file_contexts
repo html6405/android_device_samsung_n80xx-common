@@ -24,7 +24,6 @@
 # Executables
 /vendor/bin/macloader                                     u:object_r:macloader_exec:s0
 /vendor/bin/restart_rild.sh                               u:object_r:radioreset_exec:s0
-/vendor/bin/tweaks.sh                               u:object_r:tweaks_exec:s0
 /vendor/bin/param.sh                                      u:object_r:param_exec:s0
 /vendor/bin/sec_keyboard                                  u:object_r:sec_keyboard_exec:s0
 /vendor/bin/sec_keyboard_kill.sh                                  u:object_r:sec_keyboard_exec:s0
