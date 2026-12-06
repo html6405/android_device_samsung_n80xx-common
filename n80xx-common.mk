@@ -131,6 +131,3 @@ $(call inherit-product, device/samsung/n80xx-common/vendor_compat.mk)
 ifneq ($(TARGET_PRODUCT),lineage_n8020)
 PRODUCT_PACKAGES += n80xx_glgps_compat
 endif
-
-# Opt in to the old Exynos allocation/import ABI without enabling Codec2.
-PRODUCT_VENDOR_PROPERTIES += ro.vendor.ion.legacy_heap_mask=1
