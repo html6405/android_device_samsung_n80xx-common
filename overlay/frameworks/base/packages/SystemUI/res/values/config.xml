@@ -28,5 +28,7 @@
 
     <!-- Doze: should the pickup sensor be used as a pulse signal? -->
     <bool name="doze_pulse_on_pick_up">false</bool>
+    <!-- Use the short keyboard-style pulse for volume controls. -->
+    <bool name="config_volumeKeysUseKeyboardHaptics">true</bool>
 </resources>
 
