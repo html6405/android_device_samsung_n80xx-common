@@ -70,3 +70,7 @@
 
 # Existing one-time PARAM initialization marker.
 /data/\.param\.info    u:object_r:n80xx_param_marker_file:s0
+/dev/block/mmcblk0p4 u:object_r:param_logo_block_device:s0
+/dev/block/platform/dw_mmc/by-name/PARAM u:object_r:param_logo_block_device:s0
+/data/vendor/param-logo(/.*)? u:object_r:param_logo_data_file:s0
+/data/vendor/param(/.*)? u:object_r:param_legacy_backup_file:s0
