@@ -24,6 +24,10 @@ LOCAL_MODULE_TAGS := optional
 LOCAL_VENDOR_MODULE := true
 LOCAL_SRC_FILES := audio_hw.c ril_interface.c
 
+ifeq ($(TARGET_DEVICE),n8000)
+LOCAL_CFLAGS += -DN8000_CALL_RX_TRIM
+endif
+
 LOCAL_C_INCLUDES += \
 	external/tinyalsa/include \
 	external/expat/lib \

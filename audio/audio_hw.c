@@ -565,6 +565,27 @@ static void force_all_standby(struct m0_audio_device *adev)
     }
 }
 
+#ifdef N8000_CALL_RX_TRIM
+/* WM1811 AIF2 carries the modem downlink. Leave media (AIF1) at unity. */
+static void set_call_rx_trim(struct m0_audio_device *adev, float volume)
+{
+    struct mixer_ctl *ctl = mixer_get_ctl_by_name(adev->mixer, "AIF2DAC Volume");
+    if (!ctl || mixer_ctl_get_num_values(ctl) != 2) {
+        ALOGW("Missing stereo call playback control");
+        return;
+    }
+
+    /* 96 = 0 dB. Four 0.75 dB steps per interval, capped at -12 dB. */
+    long level = 96;
+    if (volume >= 0.0f && volume < 1.0f) {
+        int step = (int)(volume * 5.0f + 0.5f);
+        level = 76 + 4 * (step < 1 ? 1 : step);
+    }
+    const long channels[2] = {level, level};
+    if (mixer_ctl_set_array(ctl, channels, 2) != 0)
+        ALOGW("Cannot set call downlink trim to %ld", level);
+}
+#endif
 
 static void select_mode(struct m0_audio_device *adev)
 {
@@ -597,6 +618,9 @@ static void select_mode(struct m0_audio_device *adev)
              adev->in_call, adev->mode);
         if (adev->in_call) {
             adev->in_call = 0;
+#ifdef N8000_CALL_RX_TRIM
+            set_call_rx_trim(adev, 1.0f);
+#endif
             ril_set_call_clock_sync(&adev->ril, SOUND_CLOCK_STOP);
             end_call(adev);
             force_all_standby(adev);
@@ -2644,6 +2668,11 @@ static int adev_set_voice_volume(struct audio_hw_device *dev, float volume)
         int result = ril_set_call_volume(&adev->ril, sound_type, volume);
         if (result != 0)
             ALOGW("Call volume request failed: %d", result);
+#ifdef N8000_CALL_RX_TRIM
+        const bool analog = adev->out_device == AUDIO_DEVICE_OUT_SPEAKER ||
+                            adev->out_device == AUDIO_DEVICE_OUT_ANLG_DOCK_HEADSET;
+        set_call_rx_trim(adev, analog ? volume : 1.0f);
+#endif
     }
 
     return 0;
