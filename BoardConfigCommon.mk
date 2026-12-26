@@ -14,6 +14,7 @@
 # limitations under the License.
 #
 include device/samsung/smdk4412-common/BoardCommonConfig.mk
+BOARD_KERNEL_CMDLINE := $(filter-out console=%,$(BOARD_KERNEL_CMDLINE)) console=null
 
 DEVICE_PATH := device/samsung/n80xx-common
 
