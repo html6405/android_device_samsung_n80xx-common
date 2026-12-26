@@ -71,3 +71,6 @@ TARGET_INIT_VENDOR_LIB := libinit_n80xx
 endif
 
 WITH_DEXPREOPT := false
+
+# Shared guarded PARAM logo service policy.
+BOARD_VENDOR_SEPOLICY_DIRS += device/samsung/smdk4412-common/selinux/param/vendor

@@ -131,3 +131,11 @@ $(call inherit-product, device/samsung/n80xx-common/vendor_compat.mk)
 ifneq ($(TARGET_PRODUCT),lineage_n8020)
 PRODUCT_PACKAGES += n80xx_glgps_compat
 endif
+
+# N80xx family logo profiles, including N8020.
+ifneq ($(filter lineage_n8000 lineage_n8010 lineage_n8020,$(TARGET_PRODUCT)),)
+PRODUCT_COPY_FILES += \
+    device/samsung/smdk4412-common/configs/param-logo.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/param.rc \
+    device/samsung/smdk4412-common/configs/param-logo.sh:$(TARGET_COPY_OUT_VENDOR)/bin/param.sh \
+    device/samsung/n80xx-common/configs/param-logo-profile.sh:$(TARGET_COPY_OUT_VENDOR)/etc/param-logo-profile.sh
+endif
