@@ -51,6 +51,10 @@ previously observed on N8000. No crash-free or full Enforcing security claim is
 made. Corrected OTA backup scripts are packaged; successive OTA/addon survival
 is still pending. The experimental userdebug KernelSU profile is not hardened.
 
+## Optional app stores
+
+For new LineageOS 23.2 builds, Aurora Store is installed separately. Download [Aurora Store from F-Droid](https://f-droid.org/packages/com.aurora.store/) if you want to use it on Vanilla or with microG Companion. If you prefer the original Google Play Store, use the matching [Exynos4 microG add-on](https://github.com/html6405/exynos4-microg-installer/releases) listed for your device and ROM.
+
 ## Optional microG
 
 The [optional microG Recovery installer](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-rc1) is a separate download for compatible
